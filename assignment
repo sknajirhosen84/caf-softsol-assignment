@@ -1,0 +1,44 @@
+def normalize_company_name(name):
+    # If input is empty or None
+    if not name or str(name).strip() == "":
+        return "Company name not provided"
+
+    original = str(name)
+
+    # Convert to lowercase and remove extra spaces
+    normalized = " ".join(original.lower().split())
+
+    # Check for CAF SofSol‑type company
+    has_caf = "caf" in normalized
+    has_soft = any(k in normalized for k in ["softsol", "softsolution", "solution"])
+
+    if has_caf and has_soft:
+        return "CAF SoftSol India Pvt Ltd."
+
+    # If it is not that company, return original value
+    return original
+
+
+# -------- TEST CASES --------
+
+def test_1():
+    assert normalize_company_name("CAF softsol") == "CAF SoftSol India Pvt Ltd."
+
+def test_2():
+    assert normalize_company_name("CAF solution") == "CAF SoftSol India Pvt Ltd."
+
+def test_3():
+    assert normalize_company_name("CAF   softSolution   India Pvt Limited") == "CAF SoftSol India Pvt Ltd."
+
+def test_4():
+    assert normalize_company_name("") == "Company name not provided"
+
+def test_5():
+    assert normalize_company_name(None) == "Company name not provided"
+
+# Extra recommended tests
+def test_6():
+    assert normalize_company_name("ABC Technologies Pvt Ltd") == "ABC Technologies Pvt Ltd"
+
+def test_7():
+    assert normalize_company_name("CAF College") == "CAF College"
